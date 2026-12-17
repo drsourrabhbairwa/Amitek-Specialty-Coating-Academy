@@ -753,12 +753,12 @@ const DEFAULT_SETTINGS = {
   gstRate: 18, sac: '999293',
   prefixTax: 'AMK', prefixPI: 'PI', prefixRV: 'RV', startTax: 1, startPI: 1, startRV: 1,
   terms: '1. GST is charged as per government norms.\n2. Payment by UPI or bank transfer to the details shown on this document.',
-  signature: '', signatureAR: 3, footerLine: true, eventStart: '2027-01-31', requireGstin: true
+  signature: '', signatureAR: 3, footerLine: true, eventStart: '2027-01-31', balanceDue: '2027-01-29', requireGstin: true
 };
 const DEFAULT_ITEMS = [
   { id: 'i1', name: 'Festive offer · ₹12,500', desc: 'Amitek Speciality Coating Academy: 4-day professional practical training, Applicator Training, 31 January – 3 February 2027, Jaipur. Includes tools, material and meals.', sac: '999293', rate: 17500, disc: 5000, discType: 'amt', gst: 18 },
   { id: 'i2', name: 'Regular fee · ₹17,500', desc: 'Amitek Speciality Coating Academy: 4-day professional practical training, Applicator Training, 31 January – 3 February 2027, Jaipur. Includes tools, material and meals.', sac: '999293', rate: 17500, disc: 0, discType: 'amt', gst: 18 },
-  { id: 'i3', name: 'Seat booking · ₹2,000', desc: 'Seat booking amount, Applicator Training, 31 January – 3 February 2027, Jaipur.', sac: '999293', rate: 2000, disc: 0, discType: 'amt', gst: 18 }
+  { id: 'i3', name: 'Seat booking · ₹6,250', desc: 'Seat booking amount, Applicator Training, 31 January – 3 February 2027, Jaipur.', sac: '999293', rate: 6250, disc: 0, discType: 'amt', gst: 18 }
 ];
 const LS_KEY = 'amitek_invoice_studio_v1';
 let DB = { v: 1, settings: clone(DEFAULT_SETTINGS), customers: [], items: clone(DEFAULT_ITEMS), docs: [], lastBackup: '' };
@@ -776,6 +776,12 @@ function loadDB() {
       if (DB.settings.eventStart === '2027-01-17') DB.settings.eventStart = '2027-01-31';
       DB.items.forEach(i => { i.desc = fix(i.desc); });
       DB.docs.forEach(d => { d.ref = fix(d.ref); if (d.due === '2027-01-17') d.due = '2027-01-31'; (d.items || []).forEach(i => { i.desc = fix(i.desc); }); }); }
+    { // seat booking is now Rs 6,250 and the balance is due two days before the event (29 January 2027). Done once for saved data.
+      if (!DB.settings.bookingMig6250) {
+        DB.items.forEach(i => { if (i.id === 'i3' && i.rate === 2000 && /2,000/.test(i.name || '')) { i.name = 'Seat booking · ₹6,250'; i.rate = 6250; } });
+        DB.docs.forEach(d => { if (d.type !== 'receipt' && d.due === '2027-01-31') d.due = '2027-01-29'; });
+        DB.settings.bookingMig6250 = 1;
+      } }
     localStorage.setItem(LS_KEY + '_probe', '1'); localStorage.removeItem(LS_KEY + '_probe');
   } catch (e) { storageOK = false; }
 }
@@ -800,7 +806,7 @@ function nextNumber(type, date, exceptId) {
 function newDoc(type) {
   const S = DB.settings, date = todayISO();
   return {
-    id: uid(), type, no: nextNumber(type, date), noAuto: true, date, due: (type !== 'receipt' && S.eventStart && S.eventStart >= date) ? S.eventStart : '', ref: '', status: 'active',
+    id: uid(), type, no: nextNumber(type, date), noAuto: true, date, due: (type !== 'receipt' && S.balanceDue && S.balanceDue >= date) ? S.balanceDue : '', ref: '', status: 'active',
     cust: { name: '', person: '', phone: '', email: '', addr: '', city: '', state: '', gstin: '', noGstin: false },
     posAuto: true, pos: S.state, taxType: 'auto', gstMode: type === 'receipt' ? 'none' : 'extra', round: true,
     items: [blankItem()], pays: [], rcpt: { mode: 'UPI', ref: '' }, notes: '', terms: type === 'receipt' ? '' : S.terms,
@@ -1370,7 +1376,7 @@ function renderDocs() {
 function emptyDocs() {
   return '<div class="card hero-empty"><div class="he-ic">' + icon('doc', 28) + '</div><h2>Make your first document</h2><p>Tax invoices, proforma invoices and receipt vouchers with the Amitek look, GST worked out for you, and a UPI QR on every invoice with a balance due.</p>' +
     '<div class="he-btns"><button type="button" class="btn primary" data-new="tax">' + icon('plus', 16) + 'Tax invoice</button><button type="button" class="btn" data-new="proforma">Proforma invoice</button><button type="button" class="btn" data-new="receipt">Receipt voucher</button></div>' +
-    '<ul class="he-tips"><li><b>Festive fee:</b> ₹12,500 + GST, with the ₹2,000 seat booking taken as advance.</li><li><b>Balance</b> is due on the first day, ' + fmtDate(DB.settings.eventStart) + '.</li><li><b>Customer GSTIN</b> is compulsory on invoices.</li></ul></div>';
+    '<ul class="he-tips"><li><b>Festive fee:</b> ₹12,500 + GST, with the ₹6,250 seat booking taken as advance.</li><li><b>Balance</b> is due by ' + fmtDate(DB.settings.balanceDue) + ', two days before the event.</li><li><b>Customer GSTIN</b> is compulsory on invoices.</li></ul></div>';
 }
 
 /* ---------- customers ---------- */
@@ -1478,7 +1484,7 @@ function renderSettings() {
 
     '<section class="card"><h3>Tax and rules</h3><div class="g g2">' + setFld('Default GST rate (%)', 'gstRate', { num: true }) + setFld('Default SAC / HSN code', 'sac', { hint: '999293 is commercial training. Confirm the code and rate with your CA.' }) + '</div>' +
     '<label class="chk"><input type="checkbox" data-s="requireGstin"' + (S.requireGstin ? ' checked' : '') + '> Ask for the customer GSTIN on tax and proforma invoices (a customer can be marked "no GSTIN" and billed as unregistered)</label>' +
-    '<div class="g g2" style="margin-top:12px">' + '<div class="fld"><label>Balance due date for new invoices</label><input type="date" data-s="eventStart" value="' + esc(S.eventStart) + '"><div class="hint">First day of the event. Pre-filled as "Balance due by".</div></div></div></section>' +
+    '<div class="g g2" style="margin-top:12px">' + '<div class="fld"><label>Balance due date for new invoices</label><input type="date" data-s="balanceDue" value="' + esc(S.balanceDue) + '"><div class="hint">Two days before the first day of the event. Pre-filled as "Balance due by".</div></div></div></section>' +
 
     '<section class="card"><h3>Numbering</h3><div class="g g3">' + [['Tax invoice', 'Tax', 'tax'], ['Proforma', 'PI', 'proforma'], ['Receipt', 'RV', 'receipt']].map(t => '<div class="fld"><label>' + t[0] + ' prefix</label><input data-s="prefix' + t[1] + '" maxlength="6" class="mono" value="' + esc(S['prefix' + t[1]]) + '"><label style="margin-top:8px">Next number starts at least from</label><input data-s="start' + t[1] + '" inputmode="numeric" value="' + esc(S['start' + t[1]]) + '"><div class="hint">Next: <b id="nx-' + t[2] + '">' + esc(nn(t[2])) + '</b></div></div>').join('') + '</div>' +
     '<div class="hint">Numbers follow the financial year, like AMK/26-27/001, and never repeat. Keep each number within 16 characters.</div></section>' +
@@ -1579,7 +1585,7 @@ function edBar() {
 function detailsCard() {
   const isR = cur.type === 'receipt';
   return '<section class="card"><h3>Document</h3><div class="g g3">' + F('Number', 'no', { id: 'f-no', cls: 'mono' }) + F('Date', 'date', { t: 'date' }) +
-    (isR ? '' : '<div class="fld"><label for="f-due">Balance due by</label><input type="date" id="f-due" data-f="due" value="' + esc(cur.due) + '"><div class="hint">' + (DB.settings.eventStart ? '<button type="button" class="link" data-dueevent>Event first day, ' + fmtDate(DB.settings.eventStart) + '</button>' : '') + '</div></div>') + '</div>' +
+    (isR ? '' : '<div class="fld"><label for="f-due">Balance due by</label><input type="date" id="f-due" data-f="due" value="' + esc(cur.due) + '"><div class="hint">' + (DB.settings.balanceDue ? '<button type="button" class="link" data-dueevent>Standard balance date, ' + fmtDate(DB.settings.balanceDue) + '</button>' : '') + '</div></div>') + '</div>' +
     '<div class="fld" style="margin-top:12px"><label for="f-ref">' + (isR ? 'Towards' : 'Reference') + '</label><input id="f-ref" data-f="ref" value="' + esc(cur.ref) + '" placeholder="' + (isR ? 'Seat booking, Applicator Training' : 'Event or order this invoice is for') + '"><div class="hint"><button type="button" class="link" data-refevent>Use “' + EVENT_REF + '”</button></div></div></section>';
 }
 function customerCard() {
@@ -1619,7 +1625,7 @@ function itemsCard() {
 }
 function paymentsCard() {
   const rows = (cur.pays || []).map((p, i) => '<div class="pay"><input type="date" data-f="pays.' + i + '.date" value="' + esc(p.date) + '"><select data-f="pays.' + i + '.mode">' + MODES.map(m => '<option' + (p.mode === m ? ' selected' : '') + '>' + m + '</option>').join('') + '</select><input data-f="pays.' + i + '.ref" value="' + esc(p.ref) + '" placeholder="Reference / UTR"><input data-f="pays.' + i + '.amt" data-num inputmode="decimal" value="' + esc(p.amt) + '" placeholder="Amount ₹"><button type="button" class="btn icon sm ghost" data-rm-pay="' + i + '" title="Remove" aria-label="Remove payment">' + icon('trash', 16) + '</button></div>').join('');
-  const seat = DB.items.find(i => /seat/i.test(i.name)), seatAmt = seat ? seat.rate : 2000;
+  const seat = DB.items.find(i => /seat/i.test(i.name)), seatAmt = seat ? seat.rate : 6250;
   const rc = DB.docs.filter(r => r.type === 'receipt' && r.status !== 'cancelled' && (!cur.cust.name || (r.cust.name || '').trim().toLowerCase() === cur.cust.name.trim().toLowerCase()));
   return '<section class="card"><h3>Received so far / advance</h3>' + (rows ? '<div class="pays">' + rows + '</div>' : '<p class="hint" style="margin-top:0">Nothing received yet. Add the seat booking advance here and it is deducted from the balance.</p>') +
     '<div class="row-btns" style="margin-top:12px"><button type="button" class="btn sm" data-act="addadv">' + icon('plus', 14) + 'Seat booking ₹' + (+seatAmt).toLocaleString('en-IN') + '</button><button type="button" class="btn sm" data-act="addpay">' + icon('plus', 14) + 'Other payment</button>' +
@@ -1748,7 +1754,7 @@ function waText(d) {
     L.push((d.type === 'proforma' ? 'Proforma invoice ' : 'Invoice ') + d.no + ' dated ' + fmtDate(d.date) + (what ? ' for ' + what : '') + '.', '');
     L.push((c.taxOn ? 'Taxable amount: ' : 'Amount: ') + money(c.taxable)); if (c.tax) L.push('GST: ' + money(c.tax)); L.push('Total: ' + money(c.total));
     if (c.paid > 0) L.push('Received so far: ' + money(c.paid));
-    L.push(c.balance > 0 ? 'Balance to pay: ' + money(c.balance) + (d.due ? ' by ' + fmtDate(d.due) + (d.due === S.eventStart ? ' (first day, at the registration desk)' : '') : '') : 'Paid in full. Thank you!');
+    L.push(c.balance > 0 ? 'Balance to pay: ' + money(c.balance) + (d.due ? ' by ' + fmtDate(d.due) + (d.due === S.balanceDue ? ' (two days before the event)' : '') : '') : 'Paid in full. Thank you!');
     if (c.balance > 0) { L.push('', 'Pay by UPI: ' + S.upi + ' (' + S.payee + ')'); if (S.bankNo) L.push('Bank transfer: ' + [S.bankAc, S.bankName, 'A/c ' + S.bankNo, 'IFSC ' + S.bankIfsc].filter(Boolean).join(', ')); }
   }
   L.push('', 'Amitek Speciality Coating Academy', S.phone);
@@ -1776,7 +1782,7 @@ async function waDialog(d) {
 function duplicateDoc(d) {
   if (cur) persistNow();
   const n = clone(d); n.id = uid(); n.date = todayISO(); n.noAuto = true; n.no = nextNumber(n.type, n.date); n.status = 'active'; n.issued = false; delete n.issuedAt; delete n.convertedTo; n.pays = []; n.created = n.updated = Date.now();
-  if (n.type !== 'receipt') n.due = DB.settings.eventStart && DB.settings.eventStart >= n.date ? DB.settings.eventStart : '';
+  if (n.type !== 'receipt') n.due = DB.settings.balanceDue && DB.settings.balanceDue >= n.date ? DB.settings.balanceDue : '';
   cur = n; view = 'edit'; edPane = 'form'; persistNow(); render(); window.scrollTo(0, 0); toast('Duplicated as ' + n.no);
 }
 function convertProforma(d) {
@@ -1823,7 +1829,7 @@ function onClick(e) {
   if ((b = t.closest('[data-rm-item]'))) { if (cur.items.length > 1) cur.items.splice(+b.dataset.rmItem, 1); else cur.items = [blankItem()]; return reform(); }
   if ((b = t.closest('[data-rm-pay]'))) { cur.pays.splice(+b.dataset.rmPay, 1); return reform(); }
   if ((b = t.closest('[data-addcat]'))) return addCatalogItem(b.dataset.addcat);
-  if ((b = t.closest('[data-dueevent]'))) { cur.due = DB.settings.eventStart; const el = $('#f-due'); if (el) el.value = cur.due; return refresh(); }
+  if ((b = t.closest('[data-dueevent]'))) { cur.due = DB.settings.balanceDue; const el = $('#f-due'); if (el) el.value = cur.due; return refresh(); }
   if ((b = t.closest('[data-refevent]'))) { cur.ref = EVENT_REF; const el = $('#f-ref'); if (el) el.value = cur.ref; return refresh(); }
   if ((b = t.closest('[data-fix]'))) return focusIssue(b.dataset.fix);
   if ((b = t.closest('[data-act]'))) {
@@ -1842,7 +1848,7 @@ function onClick(e) {
     if (a === 'more') return cur && moreMenu(b);
     if (a === 'addrow') { cur.items.push(blankItem()); return reform(); }
     if (a === 'addpay') return addPay('');
-    if (a === 'addadv') { const seat = DB.items.find(i => /seat/i.test(i.name)); return addPay(seat ? seat.rate : 2000, 'Seat booking'); }
+    if (a === 'addadv') { const seat = DB.items.find(i => /seat/i.test(i.name)); return addPay(seat ? seat.rate : 6250, 'Seat booking'); }
   }
 }
 function onInput(e) {
