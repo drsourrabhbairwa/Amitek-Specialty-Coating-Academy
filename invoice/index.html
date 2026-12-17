@@ -753,7 +753,7 @@ const DEFAULT_SETTINGS = {
   gstRate: 18, sac: '999293',
   prefixTax: 'AMK', prefixPI: 'PI', prefixRV: 'RV', startTax: 1, startPI: 1, startRV: 1,
   terms: '1. GST is charged as per government norms.\n2. Payment by UPI or bank transfer to the details shown on this document.',
-  signature: '', signatureAR: 3, footerLine: true, eventStart: '2027-01-31', balanceDue: '2027-01-29', requireGstin: true
+  signature: '', signatureAR: 3, footerLine: true, eventStart: '2027-01-31', balanceDue: '2027-01-29', requireGstin: true, formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeBJlJqYl6_hByOr2Pza6KaT4mnl1dSjhYSaW17scq0_SO6_w/viewform'
 };
 const DEFAULT_ITEMS = [
   { id: 'i1', name: 'Festive offer · ₹12,500', desc: 'Amitek Speciality Coating Academy: 4-day professional practical training, Applicator Training, 31 January – 3 February 2027, Jaipur. Includes tools, material and meals.', sac: '999293', rate: 17500, disc: 5000, discType: 'amt', gst: 18 },
@@ -1293,6 +1293,7 @@ const STATUS_LABEL = { paid: 'Paid', part: 'Part paid', unpaid: 'Unpaid', draft:
 const NAV = [['docs', 'Documents', 'doc'], ['cust', 'Customers', 'users'], ['items', 'Items', 'box'], ['settings', 'Settings', 'gear']];
 const MODES = ['UPI', 'Bank transfer', 'Cash', 'Cheque', 'Card'];
 const EVENT_REF = 'Applicator Training, 31 Jan – 3 Feb 2027, Jaipur';
+const EVENT_HELPLINE = '92515 54682';
 
 function statusOf(d) {
   const s = docStatus(d);
@@ -1350,6 +1351,7 @@ function renderDocs() {
   const empty = !DB.docs.length;
   m.innerHTML = banner() +
     '<div class="page-head"><div><div class="eyebrow">Invoice Studio</div><h1>Documents</h1></div><div class="head-actions">' +
+    '<button type="button" class="btn" data-act="ask">' + icon('chat', 16) + 'Ask for details</button>' +
     '<button type="button" class="btn" data-act="csv">' + icon('download', 16) + 'Export CSV</button>' +
     '<button type="button" class="btn primary" data-act="newmenu">' + icon('plus', 16) + 'New document</button></div></div>' +
     (!DB.settings.gstin ? '<div class="note info">Your own GSTIN is not set yet, so tax invoices print it as a blank line. <button type="button" class="link" data-nav="settings">Add it in Settings</button></div>' : '') +
@@ -1384,7 +1386,7 @@ function custOutstanding(c) { let o = 0; DB.docs.forEach(d => { if (d.type === '
 function renderCust() {
   const q = cf.q.trim().toLowerCase();
   const list = DB.customers.filter(c => !q || (c.name + ' ' + c.gstin + ' ' + c.phone + ' ' + c.city + ' ' + c.person).toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name));
-  $('#main').innerHTML = banner() + '<div class="page-head"><div><div class="eyebrow">Invoice Studio</div><h1>Customers</h1></div><div class="head-actions"><div class="search">' + icon('search', 16) + '<input id="cQ" type="search" placeholder="Search customers" value="' + esc(cf.q) + '"></div><button type="button" class="btn primary" data-act="addcust">' + icon('plus', 16) + 'Add customer</button></div></div>' +
+  $('#main').innerHTML = banner() + '<div class="page-head"><div><div class="eyebrow">Invoice Studio</div><h1>Customers</h1></div><div class="head-actions"><div class="search">' + icon('search', 16) + '<input id="cQ" type="search" placeholder="Search customers" value="' + esc(cf.q) + '"></div><button type="button" class="btn" data-act="ask">' + icon('chat', 16) + 'Ask for details</button><button type="button" class="btn primary" data-act="addcust">' + icon('plus', 16) + 'Add customer</button></div></div>' +
     (list.length ? '<div class="card flush"><div class="tw"><table class="tbl"><thead><tr><th>Customer</th><th>GSTIN</th><th>Phone</th><th>Place</th><th class="num">Pending</th><th></th></tr></thead><tbody>' +
       list.map(c => { const o = custOutstanding(c); return '<tr data-editcust="' + c.id + '"><td><div class="cn">' + esc(c.name) + '</div><div class="sub">' + esc(c.person || '') + '</div></td><td>' + (c.gstin ? esc(c.gstin) : c.noGstin ? 'Unregistered' : '<span class="missing">missing</span>') + '</td><td>' + esc(c.phone || '') + '</td><td>' + esc([c.city, c.state ? stateName(c.state) : ''].filter(Boolean).join(', ')) + '</td><td class="num ' + (o ? 'due' : '') + '">' + (o ? money(o) : '<span class="sub">-</span>') + '</td>' +
         '<td class="act"><button type="button" class="btn sm" data-custinv="' + c.id + '">New invoice</button><button type="button" class="btn icon sm ghost" data-delcust="' + c.id + '" title="Delete" aria-label="Delete">' + icon('trash', 16) + '</button></td></tr>'; }).join('') + '</tbody></table></div></div>'
@@ -1485,6 +1487,8 @@ function renderSettings() {
     '<section class="card"><h3>Tax and rules</h3><div class="g g2">' + setFld('Default GST rate (%)', 'gstRate', { num: true }) + setFld('Default SAC / HSN code', 'sac', { hint: '999293 is commercial training. Confirm the code and rate with your CA.' }) + '</div>' +
     '<label class="chk"><input type="checkbox" data-s="requireGstin"' + (S.requireGstin ? ' checked' : '') + '> Ask for the customer GSTIN on tax and proforma invoices (a customer can be marked "no GSTIN" and billed as unregistered)</label>' +
     '<div class="g g2" style="margin-top:12px">' + '<div class="fld"><label>Balance due date for new invoices</label><input type="date" data-s="balanceDue" value="' + esc(S.balanceDue) + '"><div class="hint">Two days before the first day of the event. Pre-filled as "Balance due by".</div></div></div></section>' +
+
+    '<section class="card"><h3>Registration form</h3><div class="g g2">' + setFld('Registration form link', 'formUrl', { span: 2, cls: 'mono', hint: 'Used in the “Ask for details” message. The QR codes on the posters open this same form.' }) + '</div></section>' +
 
     '<section class="card"><h3>Numbering</h3><div class="g g3">' + [['Tax invoice', 'Tax', 'tax'], ['Proforma', 'PI', 'proforma'], ['Receipt', 'RV', 'receipt']].map(t => '<div class="fld"><label>' + t[0] + ' prefix</label><input data-s="prefix' + t[1] + '" maxlength="6" class="mono" value="' + esc(S['prefix' + t[1]]) + '"><label style="margin-top:8px">Next number starts at least from</label><input data-s="start' + t[1] + '" inputmode="numeric" value="' + esc(S['start' + t[1]]) + '"><div class="hint">Next: <b id="nx-' + t[2] + '">' + esc(nn(t[2])) + '</b></div></div>').join('') + '</div>' +
     '<div class="hint">Numbers follow the financial year, like AMK/26-27/001, and never repeat. Keep each number within 16 characters.</div></section>' +
@@ -1778,6 +1782,55 @@ async function waDialog(d) {
   });
 }
 
+/* ---------- ask a customer for their registration details ---------- */
+function askText(name) {
+  const S = DB.settings, seat = DB.items.find(i => /seat/i.test(i.name)), seatAmt = seat ? +seat.rate || 6250 : 6250;
+  const inr = n => '₹' + (+n).toLocaleString('en-IN');
+  const form = (S.formUrl || DEFAULT_SETTINGS.formUrl).trim();
+  return [
+    'Namaste' + (name ? ' ' + name : '') + ',', '',
+    'Thank you for your interest in the Amitek Speciality Coating Academy practical training.', '',
+    '*Dates:* 31 Jan – 3 Feb 2027 (Sunday to Wednesday), 10 AM to 7 PM',
+    '*Place:* AMITEK Speciality Coating Academy, Swabhimaan ITI, Narayan-Y-Block, Jaisinghpura, Jaipur 302026 (opposite Hotel Ramada)', '',
+    '*Fee* (18% GST extra): Festive offer ' + inr(12500) + ', valid till ' + (fmtDate(S.eventStart) || '31 Jan 2027') + '. After that the regular fee is ' + inr(17500) + '. Tools, material and meals are included.',
+    '*Seat booking:* ' + inr(seatAmt) + ' + GST extra. The balance is due by ' + (fmtDate(S.balanceDue) || '29 Jan 2027') + '. Only 80 seats.', '',
+    'To reserve your seat, please fill in this form:', form, '',
+    'Please keep these ready:',
+    '1. Your full name',
+    '2. Your mobile number (WhatsApp)',
+    '3. Your Aadhaar card number, 12 digits (required)',
+    '4. Your firm or company name and city',
+    '5. Your GSTIN, if you have one (optional)',
+    '6. The seat booking payment details (amount and UPI reference number)', '',
+    'Please type your Aadhaar number only in the form. Do not send it on WhatsApp.', '',
+    'Need help? Call ' + EVENT_HELPLINE + '.', '',
+    'Amitek Speciality Coating Academy'
+  ].join('\n');
+}
+async function askDialog(pre) {
+  pre = pre || {}; const who = (pre.person || pre.name || '').trim(); let dirty = false;
+  await dlg({
+    title: 'Ask for registration details', wide: true,
+    body: '<p class="hint" style="margin-top:0">For a customer who wants to join the training. The message asks them to fill the registration form and lists what to keep ready. Edit it if you like, then copy it or open WhatsApp.</p>' +
+      '<div class="g g2"><div class="fld"><label for="askName">Customer name (optional)</label><input id="askName" value="' + esc(who) + '"></div>' +
+      '<div class="fld"><label for="askPh">WhatsApp number (optional)</label><input id="askPh" inputmode="tel" value="' + esc(pre.phone || '') + '" placeholder="10 digit number"></div></div>' +
+      '<textarea id="askTxt" rows="19" class="waTxt" style="margin-top:12px">' + esc(askText(who)) + '</textarea>',
+    actions: [{ label: 'Close', value: 'no' }, { label: 'Open WhatsApp', value: 'open' }, { label: 'Copy message', value: 'copy', kind: 'primary' }],
+    onOpen: root => {
+      const tx = $('#askTxt', root);
+      tx.addEventListener('input', () => { dirty = true; });
+      $('#askName', root).addEventListener('input', e => { if (!dirty) tx.value = askText(e.target.value.trim()); });
+    },
+    onAction: (v, root) => {
+      if (v === 'no') return true;
+      const t = $('#askTxt', root).value, ph = waPhone($('#askPh', root).value);
+      if (v === 'copy') { copyText(t).then(ok => toast(ok ? 'Message copied' : 'Could not copy, select the text and copy it manually', ok ? '' : 'err')); return false; }
+      if (v === 'open') { copyText(t); window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(t), '_blank', 'noopener'); toast('Message copied. If WhatsApp did not open, paste it there.'); return false; }
+      return true;
+    }
+  });
+}
+
 /* ---------- document actions ---------- */
 function duplicateDoc(d) {
   if (cur) persistNow();
@@ -1801,6 +1854,7 @@ function moreMenu(btn) {
   const d = cur, inDb = DB.docs.includes(d), c = d.status === 'cancelled';
   openMenu(btn, [
     { label: 'Duplicate', icon: 'dup', fn: () => duplicateDoc(d) },
+    { label: 'Ask for registration details', icon: 'chat', fn: () => askDialog({ name: d.cust.name, person: d.cust.person, phone: d.cust.phone }) },
     d.type === 'proforma' && !d.convertedTo && inDb ? { label: 'Convert to tax invoice', icon: 'arrow', fn: () => { const iss = docIssues(d); if (iss.block.length) { toast(iss.block[0], 'err'); focusIssue(iss.block[0]); } else convertProforma(d); } } : null,
     '-',
     inDb ? (c ? { label: 'Reinstate', icon: 'check', fn: () => { d.status = 'active'; saveDB(); render(); toast('Reinstated'); } } : { label: 'Cancel document', icon: 'ban', danger: true, fn: () => cancelDoc(d) }) : null,
@@ -1843,6 +1897,7 @@ function onClick(e) {
     if (a === 'additem') return editItem();
     if (a === 'sigpick') return $('#sigfile').click();
     if (a === 'sigclear') { DB.settings.signature = ''; saveDB(); return render(); }
+    if (a === 'ask') return askDialog();
     if (a === 'pdf') return cur && downloadPdf(cur);
     if (a === 'wa') return cur && waDialog(cur);
     if (a === 'more') return cur && moreMenu(b);
