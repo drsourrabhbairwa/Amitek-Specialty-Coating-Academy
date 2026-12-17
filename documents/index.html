@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents to Share · Amitek Speciality Coating Academy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314284A'/%3E%3Cpath d='M9 23 16 8l7 15h-3.2L16 14.6 12.2 23z' fill='%23E3B95B'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#14284A;--navy2:#1d3a6b;--gold:#E3B95B;--teal:#0B6573;--ink:#1b2433;--mut:#5a6577;--line:#dde2ea;--bg:#f3f5f8;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif}
+.top{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+.top a.back{color:#cfd8e6;text-decoration:none;font-size:14px;white-space:nowrap}
+.top a.back:hover{color:#fff}
+.top h1{margin:0;font-size:18px;font-weight:700}
+.top small{display:block;color:#aebbd0;font-weight:400;font-size:12.5px;letter-spacing:.3px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:15px;color:#33405a}
+.intro b{color:var(--navy)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{appearance:none;border:1px solid #c9d1de;background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+h2.grp{margin:26px 0 4px;font-size:19px;color:var(--navy);display:flex;align-items:center;gap:10px}
+h2.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+p.gnote{margin:0 0 12px;color:var(--mut);font-size:14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,40,74,.05)}
+.thumb{--th:230px;background:linear-gradient(#e9edf3,#dfe5ee);display:flex;align-items:center;justify-content:center;height:var(--th);padding:14px;overflow:hidden;flex:none}
+.thumb img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--th) - 28px);border-radius:3px;box-shadow:0 4px 14px rgba(20,40,74,.25);background:#fff}
+.body{padding:14px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font-size:16.5px;line-height:1.3;color:var(--navy)}
+.body p{margin:0;color:var(--mut);font-size:14px}
+.fmt{display:flex;gap:6px;flex-wrap:wrap}
+.fmt button{appearance:none;border:1px solid #c9d1de;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer}
+.fmt button[aria-pressed=true]{background:#e8f1f3;border-color:var(--teal);color:var(--teal)}
+.meta{font-size:12.5px;color:var(--mut)}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:600;padding:10px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px;text-decoration:none}
+.btn:hover{background:var(--navy2)}
+.btn.alt{background:#fff;color:var(--navy)}
+.btn.alt:hover{background:#eef2f8}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:#d9ab43}
+.btn.sm{padding:6px 10px;font-size:13px;min-height:36px;border-radius:8px}
+.acts .btn.share{flex:1 1 110px}
+.acts .btn.dl{flex:1 1 110px}
+.btn svg{width:18px;height:18px;flex:none}
+.link{appearance:none;background:none;border:0;color:var(--teal);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:2px}
+details.slides{margin-top:4px;border-top:1px dashed var(--line);padding-top:8px}
+details.slides summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--teal);list-style:none}
+details.slides summary::-webkit-details-marker{display:none}
+details.slides summary::before{content:"▸ ";}
+details.slides[open] summary::before{content:"▾ ";}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sitem{display:flex;flex-direction:column;gap:5px}
+.sitem img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:5px;border:1px solid var(--line);background:#fff}
+.sitem .btn{padding:4px 0;min-height:30px;font-size:12px;border-radius:7px}
+.msgs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg h3{margin:0;font-size:16px;color:var(--navy)}
+.msg pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font:inherit;font-size:14.5px;background:#f7faf8;border:1px solid #dbe7df;border-radius:10px;padding:12px;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:50;max-width:92vw;display:none;text-align:center}
+.toast.show{display:block}
+.empty{display:none;color:var(--mut);padding:20px 0}
+footer{max-width:1180px;margin:0 auto;padding:6px 18px 34px;color:var(--mut);font-size:12.5px}
+@media(max-width:560px){.thumb{--th:210px}.top h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../">&larr; All tools</a>
+  <h1>Documents to Share<small>Amitek Speciality Coating Academy · 31 Jan – 3 Feb 2027</small></h1>
+</header>
+
+<main class="wrap">
+  <div class="intro"><b>How to use this page:</b> tap <b>Share</b> to send a file straight to WhatsApp, email or any app on your phone. On a computer, <b>Share</b> opens WhatsApp with a link to the file. Tap <b>Download</b> to save the file on your device. The files here are the final versions with the dates 31 January to 3 February 2027.</div>
+
+  <div class="chips" id="chips" role="group" aria-label="Show">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="Brochures" aria-pressed="false">Brochures</button>
+    <button class="chip" type="button" data-f="Posters" aria-pressed="false">Posters</button>
+    <button class="chip" type="button" data-f="Social" aria-pressed="false">Instagram &amp; Status</button>
+    <button class="chip" type="button" data-f="Messages" aria-pressed="false">WhatsApp messages</button>
+  </div>
+
+  <div id="root"></div>
+</main>
+<footer>Posters are A3 size for printing. Pictures are sized for Instagram and WhatsApp Status. If a file does not open, check your internet connection and try again.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+const MANIFEST = [{"key": "Brochures", "group": "Brochures", "note": "Full event details for customers and applicators.", "items": [{"title": "Event Brochure, English", "desc": "Programme, schedule, venue, fees and how to register.", "thumb": "Amitek-Academy-Brochure-English.jpg", "formats": [{"label": "PDF", "file": "Amitek-Academy-Brochure-English.pdf", "size": 6120725, "note": "12 pages, A4"}]}, {"title": "Event Brochure, Hindi", "desc": "The same details in Hindi for local applicators.", "thumb": "Amitek-Academy-Brochure-Hindi.jpg", "formats": [{"label": "PDF", "file": "Amitek-Academy-Brochure-Hindi.pdf", "size": 6013023, "note": "11 pages, A4"}]}]}, {"key": "Posters", "group": "Posters", "note": "Use the PDF to print. Use the picture to send on WhatsApp.", "items": [{"title": "Poster, Portrait", "desc": "Main event poster, A3 portrait.", "thumb": "Amitek-Academy-Poster-A3-Portrait.jpg", "formats": [{"label": "Print PDF (A3)", "file": "Amitek-Academy-Poster-A3-Portrait.pdf", "size": 155333}, {"label": "Picture (JPG)", "file": "Amitek-Academy-Poster-A3-Portrait.jpg", "size": 226017}]}, {"title": "Poster, Landscape", "desc": "Wide event poster, A3 landscape.", "thumb": "Amitek-Academy-Poster-A3-Landscape.jpg", "formats": [{"label": "Print PDF (A3)", "file": "Amitek-Academy-Poster-A3-Landscape.pdf", "size": 138910}, {"label": "Picture (JPG)", "file": "Amitek-Academy-Poster-A3-Landscape.jpg", "size": 259871}]}, {"title": "Poster, Festive Offer", "desc": "Festive offer fee poster, A3.", "thumb": "Amitek-Academy-Poster-A3-Festive-Offer.jpg", "formats": [{"label": "Print PDF (A3)", "file": "Amitek-Academy-Poster-A3-Festive-Offer.pdf", "size": 1203701}, {"label": "Picture (JPG)", "file": "Amitek-Academy-Poster-A3-Festive-Offer.jpg", "size": 321269}]}]}, {"key": "Social", "group": "Instagram and WhatsApp Status", "note": "Ready sizes for posting and for Status.", "items": [{"title": "Instagram Post, Festive Offer", "desc": "Square post, 1080 × 1080.", "thumb": "Instagram-Post-Festive-Offer-1080x1080.jpg", "formats": [{"label": "Picture (JPG)", "file": "Instagram-Post-Festive-Offer-1080x1080.jpg", "size": 221956}]}, {"title": "Story 1, Offer", "desc": "Full-screen story, 1080 × 1920.", "thumb": "Instagram-Story-1-Offer-1080x1920.jpg", "formats": [{"label": "Picture (JPG)", "file": "Instagram-Story-1-Offer-1080x1920.jpg", "size": 180065}]}, {"title": "Story 2, Register", "desc": "Full-screen story with registration details, 1080 × 1920.", "thumb": "Instagram-Story-2-Register-1080x1920.jpg", "formats": [{"label": "Picture (JPG)", "file": "Instagram-Story-2-Register-1080x1920.jpg", "size": 145158}]}, {"title": "Instagram Carousel, 8 slides", "desc": "Swipe post, 1080 × 1350. Send all slides together or one at a time.", "thumb": "Amitek-Academy-Instagram-Carousel-8-slides.jpg", "formats": [{"label": "All slides (ZIP)", "file": "Amitek-Academy-Instagram-Carousel-8-slides.zip", "size": 1360167, "note": "8 pictures"}], "slides": [{"file": "Instagram-Carousel-01-1080x1350.jpg", "thumb": "Instagram-Carousel-01-1080x1350.jpg", "size": 162499}, {"file": "Instagram-Carousel-02-1080x1350.jpg", "thumb": "Instagram-Carousel-02-1080x1350.jpg", "size": 221643}, {"file": "Instagram-Carousel-03-1080x1350.jpg", "thumb": "Instagram-Carousel-03-1080x1350.jpg", "size": 190957}, {"file": "Instagram-Carousel-04-1080x1350.jpg", "thumb": "Instagram-Carousel-04-1080x1350.jpg", "size": 152807}, {"file": "Instagram-Carousel-05-1080x1350.jpg", "thumb": "Instagram-Carousel-05-1080x1350.jpg", "size": 165342}, {"file": "Instagram-Carousel-06-1080x1350.jpg", "thumb": "Instagram-Carousel-06-1080x1350.jpg", "size": 135402}, {"file": "Instagram-Carousel-07-1080x1350.jpg", "thumb": "Instagram-Carousel-07-1080x1350.jpg", "size": 147802}, {"file": "Instagram-Carousel-08-1080x1350.jpg", "thumb": "Instagram-Carousel-08-1080x1350.jpg", "size": 182685}]}]}];
+const MESSAGES = [{"title": "Event message, English", "text": "*AMITEK Speciality Coating Academy*\n4-day live practical training on flooring, wall finishes and waterproofing\n\n📅 31 January to 3 February 2027 (Sunday to Wednesday)\n🕙 10 AM to 7 PM\n📍 AMITEK Speciality Coating Academy, Swabhimaan ITI, Narayan-Y-Block, Jaisinghpura, Jaipur 302026 (Opp. Hotel Ramada)\n\n✅ 8 systems with live step-by-step demos\n✅ Certificate, study material, meals and refreshments included\n\nFee: ₹17,500 (regular)\nFestive offer: ₹12,500\nSeat booking: ₹2,000\nGST extra. Seats are limited, so please register early.\n\nHelpline: 92515 54682\namitekseamlessfloorings.com"}, {"title": "Event message, Hindi", "text": "*AMITEK Speciality Coating Academy*\n4 दिवसीय Live Practical Training: Flooring, Wall Coating और Waterproofing\n\n📅 31 जनवरी से 3 फ़रवरी 2027 (रविवार से बुधवार)\n🕙 सुबह 10 बजे से शाम 7 बजे तक\n📍 AMITEK Speciality Coating Academy, Swabhimaan ITI, Narayan-Y-Block, जयसिंहपुरा, जयपुर 302026 (Opp. Hotel Ramada)\n\n✅ 8 Systems, Live Step-by-Step Demo\n✅ Certificate, Study Material, भोजन और जलपान शामिल\n\nफीस: ₹17,500 (Regular)\nFestive Offer: ₹12,500\nSeat Booking: ₹2,000\nGST अतिरिक्त। सीटें सीमित हैं, इसलिए जल्दी Register करें।\n\nHelpline: 92515 54682\namitekseamlessfloorings.com"}];
+const $ = (s, r) => (r || document).querySelector(s);
+const ICON = {
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'
+};
+const MIME = { pdf: 'application/pdf', jpg: 'image/jpeg', zip: 'application/zip' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const fileUrl = name => new URL('../files/' + name, location.href).href;
+let tT;
+function toast(t, ms) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('show'), ms || 3400); }
+
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } catch (e) { return false; }
+}
+function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
+
+async function shareFile(f, title) {
+  const url = fileUrl(f.file), ext = f.file.split('.').pop().toLowerCase();
+  try {
+    toast('Getting the file ready…', 2500);
+    const r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status);
+    const blob = await r.blob(), file = new File([blob], f.file, { type: MIME[ext] || blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: title }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+  } catch (e) { /* fall through to the link */ }
+  window.open(waLink(title + '\n' + url), '_blank', 'noopener');
+  toast('This device cannot attach the file directly, so WhatsApp was opened with a link to it.', 5200);
+}
+async function download(f) {
+  try {
+    const r = await fetch(fileUrl(f.file)); if (!r.ok) throw new Error('fetch ' + r.status);
+    const b = await r.blob(), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = f.file; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  } catch (e) {
+    const a = document.createElement('a'); a.href = fileUrl(f.file); a.download = f.file; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+
+function render() {
+  const root = $('#root'); let html = '';
+  MANIFEST.forEach(g => {
+    html += '<section data-g="' + g.key + '"><h2 class="grp">' + esc(g.group) + '</h2>' + (g.note ? '<p class="gnote">' + esc(g.note) + '</p>' : '') + '<div class="grid">';
+    g.items.forEach((it, i) => {
+      const id = g.key + '-' + i, f0 = it.formats[0];
+      html += '<article class="card" data-id="' + id + '"><div class="thumb"><img loading="lazy" src="../thumbs/' + esc(it.thumb) + '" alt="' + esc(it.title) + '"></div><div class="body"><h3>' + esc(it.title) + '</h3><p>' + esc(it.desc) + '</p>';
+      if (it.formats.length > 1) {
+        html += '<div class="fmt" role="group" aria-label="File type">' + it.formats.map((f, k) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(f.label) + '</button>').join('') + '</div>';
+      }
+      html += '<div class="meta" data-meta>' + esc(f0.label) + ' · ' + fmtSize(f0.size) + (f0.note ? ' · ' + esc(f0.note) : '') + '</div>';
+      html += '<div class="acts"><button class="btn share" type="button" data-a="share">' + ICON.share + 'Share</button><button class="btn alt dl" type="button" data-a="dl">' + ICON.dl + 'Download</button></div>';
+      html += '<button class="link" type="button" data-a="copy" style="align-self:flex-start">Copy link</button>';
+      if (it.slides) {
+        html += '<details class="slides"><summary>Single slides (' + it.slides.length + ')</summary><div class="sgrid">' + it.slides.map((s, k) => '<div class="sitem"><img loading="lazy" src="../thumbs/' + esc(s.thumb) + '" alt="Slide ' + (k + 1) + '"><button class="btn alt" type="button" data-s="' + k + '" data-a="sshare">Share ' + (k + 1) + '</button><button class="btn alt" type="button" data-s="' + k + '" data-a="sdl">Save ' + (k + 1) + '</button></div>').join('') + '</div></details>';
+      }
+      html += '</div></article>';
+    });
+    html += '</div></section>';
+  });
+  html += '<section data-g="Messages"><h2 class="grp">Ready WhatsApp messages</h2><p class="gnote">Copy the text, or open WhatsApp with the message already written. Attach a poster or brochure from above.</p><div class="msgs">';
+  MESSAGES.forEach((m, i) => {
+    html += '<div class="msg"><h3>' + esc(m.title) + '</h3><pre id="msg' + i + '">' + esc(m.text) + '</pre><div class="acts"><button class="btn gold share" type="button" data-m="' + i + '" data-a="mcopy">' + ICON.copy + 'Copy message</button><button class="btn alt dl" type="button" data-m="' + i + '" data-a="mwa">Open in WhatsApp</button></div></div>';
+  });
+  html += '</div></section><div class="empty" id="empty">Nothing to show here.</div>';
+  root.innerHTML = html;
+}
+
+const state = {};
+function item(id) { const [k, i] = [id.slice(0, id.lastIndexOf('-')), +id.slice(id.lastIndexOf('-') + 1)]; return MANIFEST.find(g => g.key === k).items[i]; }
+document.addEventListener('click', async e => {
+  const chip = e.target.closest('.chip');
+  if (chip) {
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+    const f = chip.dataset.f;
+    document.querySelectorAll('section[data-g]').forEach(s => { s.style.display = (f === 'all' || s.dataset.g === f) ? '' : 'none'; });
+    return;
+  }
+  const fb = e.target.closest('.fmt button');
+  if (fb) {
+    const card = fb.closest('.card'), it = item(card.dataset.id), k = +fb.dataset.k, f = it.formats[k];
+    state[card.dataset.id] = k;
+    card.querySelectorAll('.fmt button').forEach(b => b.setAttribute('aria-pressed', b === fb));
+    $('[data-meta]', card).textContent = f.label + ' · ' + fmtSize(f.size) + (f.note ? ' · ' + f.note : '');
+    return;
+  }
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'mcopy') { const ok = await copyText(MESSAGES[+b.dataset.m].text); toast(ok ? 'Message copied. Paste it in WhatsApp.' : 'Could not copy. Press and hold the text to copy it.'); return; }
+  if (a === 'mwa') { window.open(waLink(MESSAGES[+b.dataset.m].text), '_blank', 'noopener'); return; }
+  const card = b.closest('.card'), it = item(card.dataset.id);
+  if (a === 'sshare') return shareFile(it.slides[+b.dataset.s], it.title + ' – slide ' + (+b.dataset.s + 1));
+  if (a === 'sdl') return download(it.slides[+b.dataset.s]);
+  const f = it.formats[state[card.dataset.id] || 0];
+  if (a === 'share') return shareFile(f, it.title);
+  if (a === 'dl') return download(f);
+  if (a === 'copy') { const ok = await copyText(fileUrl(f.file)); toast(ok ? 'Link copied.' : 'Could not copy the link.'); }
+});
+render();
+</script>
+</body>
+</html>
